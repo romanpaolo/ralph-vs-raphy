@@ -1,0 +1,75 @@
+# tasks.yaml
+# Ralphy YAML task file with parallel groups
+# Group 1 runs first (all tasks in parallel), then Group 2, then Group 3
+
+tasks:
+  # ═══════════════════════════════════════════════
+  # GROUP 1: Foundation — database + core services
+  # These run in parallel since they don't depend on each other
+  # ═══════════════════════════════════════════════
+
+  - title: "Create Product model in Prisma with fields: id, name, description, price, imageUrl, categoryId, stock, createdAt, updatedAt"
+    parallel_group: 1
+    completed: false
+
+  - title: "Create Category model in Prisma with fields: id, name, slug, description, parentId (self-referencing for subcategories)"
+    parallel_group: 1
+    completed: false
+
+  - title: "Create Order model with fields: id, userId, status (pending/paid/shipped/delivered), totalAmount, shippingAddress as JSON, createdAt"
+    parallel_group: 1
+    completed: false
+
+  - title: "Create OrderItem model with fields: id, orderId, productId, quantity, priceAtPurchase"
+    parallel_group: 1
+    completed: false
+
+  # ═══════════════════════════════════════════════
+  # GROUP 2: Server actions + API layer
+  # These depend on the models from Group 1
+  # ═══════════════════════════════════════════════
+
+  - title: "Create server action getProducts with filtering (categoryId, minPrice, maxPrice, search) and pagination (page, limit) returning products with category info"
+    parallel_group: 2
+    completed: false
+
+  - title: "Create server action getCategories returning nested category tree with product counts per category"
+    parallel_group: 2
+    completed: false
+
+  - title: "Create server action createOrder that validates stock, calculates total, creates order + order items, and decrements product stock in a Prisma transaction"
+    parallel_group: 2
+    completed: false
+
+  - title: "Create server action getOrderHistory for authenticated user with pagination, includes order items and product details"
+    parallel_group: 2
+    completed: false
+
+  # ═══════════════════════════════════════════════
+  # GROUP 3: UI components
+  # These depend on the server actions from Group 2
+  # ═══════════════════════════════════════════════
+
+  - title: "Build ProductGrid component at components/products/product-grid.tsx — responsive grid of ProductCard components with loading skeleton"
+    parallel_group: 3
+    completed: false
+
+  - title: "Build ProductCard component with image, name, price badge, category tag, and add-to-cart button using shadcn/ui Card"
+    parallel_group: 3
+    completed: false
+
+  - title: "Build CategorySidebar component with collapsible nested categories and active state highlighting"
+    parallel_group: 3
+    completed: false
+
+  - title: "Build CartDrawer component using shadcn/ui Sheet — shows items, quantities (editable), line totals, and checkout button"
+    parallel_group: 3
+    completed: false
+
+  - title: "Build OrderHistoryTable component with expandable rows showing order items, status badges, and date formatting"
+    parallel_group: 3
+    completed: false
+
+  - title: "Compose product listing page at app/(store)/products/page.tsx with CategorySidebar + ProductGrid + search bar + price range filter"
+    parallel_group: 3
+    completed: false

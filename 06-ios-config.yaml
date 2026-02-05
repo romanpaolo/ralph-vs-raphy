@@ -1,0 +1,55 @@
+# .ralphy/config.yaml
+# Project configuration for an iOS / SwiftUI app
+
+project:
+  name: "sentiment-app"
+  language: "Swift"
+  framework: "SwiftUI"
+  description: "On-device sentiment analysis app using Apple NaturalLanguage framework"
+
+commands:
+  build: "swift build"
+  test: "swift test"
+  # Note: Xcode builds and simulator runs require manual verification
+  # lint: "swiftlint"  # Uncomment if swiftlint is installed
+
+rules:
+  # Architecture
+  - "Follow MVVM architecture: Models/, ViewModels/, Views/, Services/"
+  - "Use @Observable macro for ViewModels — NOT ObservableObject"
+  - "Use @State for view-local state, @Environment for DI"
+  - "Use NavigationStack not NavigationView"
+
+  # Swift style
+  - "Target iOS 17+ minimum"
+  - "Use Swift structured concurrency (async/await) — no Combine unless wrapping a Combine-only API"
+  - "No force unwraps — use guard let or if let"
+  - "Use typed errors: enum AppError: LocalizedError"
+  - "Follow Apple Swift API Design Guidelines for naming"
+
+  # SwiftUI
+  - "Add #Preview macro to every new view"
+  - "Use SF Symbols for icons — reference by name string"
+  - "Prefer .task {} modifier over .onAppear { Task { } }"
+  - "Use @ViewBuilder for complex conditional view composition"
+
+  # Data
+  - "Use Codable for all API response models"
+  - "Use SwiftData for local persistence (not Core Data)"
+  - "Keep networking in Services/ directory with protocol abstraction"
+
+  # Testing
+  - "Write XCTest unit tests for all services and ViewModels"
+  - "Use protocol-based dependency injection for testability"
+  - "Name tests: test_[methodName]_[scenario]_[expectedResult]"
+
+boundaries:
+  never_touch:
+    - "*.xcodeproj/**"
+    - "*.xcworkspace/**"
+    - "Pods/**"
+    - ".build/**"
+    - "*.lock"
+
+capabilities:
+  browser: false  # Not relevant for iOS development

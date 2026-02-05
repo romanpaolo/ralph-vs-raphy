@@ -1,0 +1,76 @@
+{
+  "tasks": [
+    {
+      "title": "Create Prisma schema for real-time chat: Room (id, name, createdBy, createdAt), Message (id, roomId, userId, content, type, createdAt), RoomMember (id, roomId, userId, role, joinedAt)",
+      "completed": false,
+      "parallel_group": 1,
+      "description": "Foundation schema. Run migration after creation."
+    },
+    {
+      "title": "Set up Pusher server config in lib/pusher.ts with environment variables PUSHER_APP_ID, PUSHER_KEY, PUSHER_SECRET, PUSHER_CLUSTER",
+      "completed": false,
+      "parallel_group": 1,
+      "description": "Server-side Pusher client for triggering events."
+    },
+    {
+      "title": "Set up Pusher client config in lib/pusher-client.ts using pusher-js with NEXT_PUBLIC_PUSHER_KEY and NEXT_PUBLIC_PUSHER_CLUSTER",
+      "completed": false,
+      "parallel_group": 1,
+      "description": "Client-side Pusher for subscribing to channels."
+    },
+    {
+      "title": "Create server action sendMessage in app/_actions/chat.ts — validates content, saves to DB, triggers Pusher event on channel 'room-{roomId}' with event 'new-message'",
+      "completed": false,
+      "parallel_group": 2,
+      "description": "Depends on Prisma schema and Pusher server config."
+    },
+    {
+      "title": "Create server action createRoom in app/_actions/chat.ts — creates room, adds creator as admin member, returns room with members",
+      "completed": false,
+      "parallel_group": 2,
+      "description": "Room management action."
+    },
+    {
+      "title": "Create server action getRoomMessages in app/_actions/chat.ts — paginated (cursor-based), returns messages with user info, 50 per page",
+      "completed": false,
+      "parallel_group": 2,
+      "description": "Message history with cursor pagination."
+    },
+    {
+      "title": "Create usePusherChannel hook in hooks/use-pusher-channel.ts — subscribes to a Pusher channel, binds events, cleans up on unmount, returns bound state",
+      "completed": false,
+      "parallel_group": 2,
+      "description": "Reusable hook for any Pusher channel subscription."
+    },
+    {
+      "title": "Build ChatMessageList component — virtualized scroll, auto-scroll to bottom on new messages, load-more on scroll to top, message bubbles with avatar and timestamp",
+      "completed": false,
+      "parallel_group": 3,
+      "description": "Main message display area. Uses usePusherChannel hook."
+    },
+    {
+      "title": "Build ChatInput component — multi-line input with Shift+Enter for newlines, Enter to send, character limit indicator, typing indicator that broadcasts via Pusher",
+      "completed": false,
+      "parallel_group": 3,
+      "description": "Message composition area."
+    },
+    {
+      "title": "Build RoomSidebar component — list of rooms user belongs to, unread count badges, create room button with dialog, active room highlighting",
+      "completed": false,
+      "parallel_group": 3,
+      "description": "Room navigation sidebar."
+    },
+    {
+      "title": "Compose chat page at app/(dashboard)/chat/page.tsx — RoomSidebar on left, ChatMessageList + ChatInput on right, responsive layout, empty state when no room selected",
+      "completed": false,
+      "parallel_group": 4,
+      "description": "Final composition page. Depends on all components."
+    },
+    {
+      "title": "Write tests for sendMessage and createRoom server actions — test auth check, validation, DB writes, and Pusher trigger calls",
+      "completed": false,
+      "parallel_group": 4,
+      "description": "Test coverage for chat actions."
+    }
+  ]
+}

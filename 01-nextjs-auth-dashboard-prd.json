@@ -1,0 +1,129 @@
+{
+  "project": "nextjs-auth-dashboard",
+  "branchName": "ralph/auth-dashboard",
+  "description": "Add authentication with NextAuth.js and a protected dashboard with analytics",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Set up NextAuth.js with credentials provider",
+      "description": "As a developer, I need auth infrastructure so users can sign in.",
+      "acceptanceCriteria": [
+        "Install next-auth and configure app/api/auth/[...nextauth]/route.ts",
+        "Add CredentialsProvider with email/password",
+        "Create auth session types in types/next-auth.d.ts",
+        "Add SESSION_SECRET to .env.example",
+        "npm run build passes with no type errors"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-002",
+      "title": "Create user database schema and seed",
+      "description": "As a developer, I need a users table to store credentials.",
+      "acceptanceCriteria": [
+        "Add Prisma migration for users table: id, email, name, hashedPassword, createdAt",
+        "Add unique constraint on email",
+        "Create seed script with one test user (test@example.com / password123)",
+        "npx prisma migrate dev runs without errors",
+        "npm run build passes"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-003",
+      "title": "Build sign-in page with form validation",
+      "description": "As a user, I want a clean sign-in page so I can access my dashboard.",
+      "acceptanceCriteria": [
+        "Create app/(auth)/sign-in/page.tsx with email and password fields",
+        "Use react-hook-form with zod validation",
+        "Show inline error messages for invalid input",
+        "Call signIn('credentials') on submit and redirect to /dashboard",
+        "Style with Tailwind — clean, minimal design",
+        "npm run build passes"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-004",
+      "title": "Add auth middleware for protected routes",
+      "description": "As a developer, I need middleware to protect the /dashboard route.",
+      "acceptanceCriteria": [
+        "Create middleware.ts at project root",
+        "Redirect unauthenticated users from /dashboard/* to /sign-in",
+        "Allow public access to /sign-in and /api/auth/*",
+        "npm run build passes"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-005",
+      "title": "Create dashboard layout with sidebar navigation",
+      "description": "As a user, I want a dashboard layout with sidebar nav.",
+      "acceptanceCriteria": [
+        "Create app/(dashboard)/layout.tsx with sidebar and main content area",
+        "Sidebar shows: Overview, Analytics, Settings nav items",
+        "Display user name and avatar from session in sidebar header",
+        "Add sign-out button that calls signOut()",
+        "Responsive: sidebar collapses to hamburger on mobile",
+        "npm run build passes"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-006",
+      "title": "Build overview page with stats cards",
+      "description": "As a user, I want to see key metrics on my dashboard overview.",
+      "acceptanceCriteria": [
+        "Create app/(dashboard)/dashboard/page.tsx as the overview",
+        "Add 4 stats cards: Total Users, Revenue, Active Sessions, Growth Rate",
+        "Use server action to fetch stats from database (mock data is fine for now)",
+        "Cards show value, label, and a trend indicator (up/down arrow with percentage)",
+        "npm run build passes"
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-007",
+      "title": "Add analytics page with chart",
+      "description": "As a user, I want to see a revenue chart on the analytics page.",
+      "acceptanceCriteria": [
+        "Create app/(dashboard)/dashboard/analytics/page.tsx",
+        "Add a line chart showing monthly revenue (use recharts)",
+        "Include date range selector: 7d, 30d, 90d, 1y",
+        "Server action returns chart data based on selected range",
+        "npm run build passes"
+      ],
+      "priority": 7,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-008",
+      "title": "Write integration tests for auth flow",
+      "description": "As a developer, I need tests to verify the auth flow works end-to-end.",
+      "acceptanceCriteria": [
+        "Add tests in __tests__/auth.test.ts",
+        "Test: signing in with valid credentials returns session",
+        "Test: signing in with invalid credentials returns error",
+        "Test: unauthenticated request to /dashboard redirects to /sign-in",
+        "Test: authenticated request to /dashboard returns 200",
+        "npm run test passes"
+      ],
+      "priority": 8,
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}

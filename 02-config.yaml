@@ -1,0 +1,57 @@
+# .ralphy/config.yaml
+# Project configuration for Ralphy — stores rules the AI must follow
+
+project:
+  name: "my-saas-app"
+  language: "TypeScript"
+  framework: "Next.js 15"
+  description: "SaaS dashboard with auth, billing, and analytics"
+
+commands:
+  test: "npm run test"
+  lint: "npm run lint"
+  build: "npm run build"
+  typecheck: "npx tsc --noEmit"
+
+rules:
+  # Architecture rules
+  - "Use server actions in app/_actions/ — never create API routes for data mutations"
+  - "Use 'use server' directive at the top of every server action file"
+  - "Follow MVVM-like pattern: server actions for logic, components for UI"
+
+  # Code style
+  - "Use the cn() utility from lib/utils.ts for conditional Tailwind classes"
+  - "Use the Result pattern: return { success: boolean, data?: T, error?: string }"
+  - "Import path aliases: use @/ prefix (e.g., @/components/ui/button)"
+  - "No default exports except for page.tsx and layout.tsx files"
+
+  # Database
+  - "Use Prisma client from lib/db.ts — never instantiate a new PrismaClient"
+  - "Run npx prisma generate after any schema change"
+  - "Always add createdAt and updatedAt fields to new models"
+
+  # Auth
+  - "Get session with auth() from lib/auth.ts in server components"
+  - "Protect server actions: always check session at the top"
+
+  # UI
+  - "Use shadcn/ui components from components/ui/ — do not build custom form inputs"
+  - "Use sonner for toast notifications (already in providers)"
+  - "Form validation: zod schemas in lib/validations/, shared between client and server"
+
+  # Testing
+  - "Write tests for all server actions"
+  - "Use vitest + react-testing-library"
+  - "Mock Prisma using vitest.mock()"
+
+boundaries:
+  never_touch:
+    - "prisma/migrations/**"        # Don't modify existing migrations
+    - "*.lock"                       # Package lock files
+    - "src/legacy/**"                # Legacy code being deprecated
+    - ".env"                         # Environment secrets
+    - "lib/auth.ts"                  # Auth config is stable — don't modify
+    - "components/providers.tsx"     # Global providers are set
+
+capabilities:
+  browser: "auto"

@@ -1,0 +1,106 @@
+{
+  "project": "ios-sentiment-analyzer",
+  "branchName": "ralph/sentiment-feature",
+  "description": "Add real-time on-device sentiment analysis with SwiftUI, NLTagger, and MVVM architecture",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Create SentimentAnalyzer service",
+      "description": "As a developer, I need a service that analyzes text sentiment using Apple's NLTagger.",
+      "acceptanceCriteria": [
+        "Create Models/SentimentResult.swift with: score (Double -1.0 to 1.0), label (positive/neutral/negative), emoji (😊/😐/😢)",
+        "Create Services/SentimentAnalyzer.swift using NLTagger with .sentimentScore scheme",
+        "Method signature: func analyze(_ text: String) -> SentimentResult",
+        "Handle empty string input gracefully (return neutral)",
+        "Import NaturalLanguage framework",
+        "swift build succeeds"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": "Use @Sendable if needed for concurrency. Target iOS 17+."
+    },
+    {
+      "id": "US-002",
+      "title": "Create SentimentViewModel with real-time analysis",
+      "description": "As a developer, I need a ViewModel that triggers analysis as the user types.",
+      "acceptanceCriteria": [
+        "Create ViewModels/SentimentViewModel.swift using @Observable macro (iOS 17+)",
+        "Published properties: inputText (String), currentResult (SentimentResult?), isAnalyzing (Bool)",
+        "Debounce analysis by 300ms after user stops typing using Task + sleep",
+        "Cancel previous analysis task when new input arrives",
+        "Handle empty input by clearing the result",
+        "swift build succeeds"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-003",
+      "title": "Build SentimentInputView with text field",
+      "description": "As a user, I want a text input area where I can type text to analyze.",
+      "acceptanceCriteria": [
+        "Create Views/SentimentInputView.swift as a SwiftUI view",
+        "Multi-line TextEditor with placeholder text: 'Type something to analyze...'",
+        "Character count displayed below the input",
+        "Clear button to reset the text field",
+        "Bind to viewModel.inputText",
+        "SwiftUI preview compiles and renders",
+        "swift build succeeds"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-004",
+      "title": "Build SentimentResultView with animated feedback",
+      "description": "As a user, I want to see the sentiment result with visual feedback.",
+      "acceptanceCriteria": [
+        "Create Views/SentimentResultView.swift",
+        "Large emoji display that animates when result changes (scale + opacity transition)",
+        "Sentiment score as a colored bar: green (positive) → orange (neutral) → red (negative)",
+        "Text label showing 'Positive', 'Neutral', or 'Negative'",
+        "Numeric score displayed with 2 decimal places",
+        "Graceful empty state when no result yet",
+        "SwiftUI preview compiles",
+        "swift build succeeds"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-005",
+      "title": "Compose main ContentView screen",
+      "description": "As a user, I want a single screen with input at top and result below.",
+      "acceptanceCriteria": [
+        "Update ContentView.swift to compose SentimentInputView and SentimentResultView",
+        "Initialize SentimentViewModel with @State",
+        "Add app title 'Sentiment Analyzer' with SF Symbol brain.head.profile",
+        "ScrollView layout that works on all iPhone sizes",
+        "Subtle background gradient matching the current sentiment color",
+        "swift build succeeds"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-006",
+      "title": "Add unit tests for SentimentAnalyzer",
+      "description": "As a developer, I need tests to verify sentiment analysis works correctly.",
+      "acceptanceCriteria": [
+        "Create SentimentAnalyzerTests.swift in test target",
+        "Test: positive text ('I love this!') returns score > 0",
+        "Test: negative text ('This is terrible') returns score < 0",
+        "Test: empty string returns neutral result",
+        "Test: SentimentResult emoji matches expected value for each label",
+        "All tests pass with swift test"
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+## Codebase Patterns
+
+- Server actions live in `app/_actions/` and always use `"use server"` directive at file top
+- Use `db.user.findUnique()` — never raw SQL queries in this project
+- Error handling pattern: return `{ success: false, error: "message" }` not throw
+- Always use `redirect()` from `next/navigation` in server actions, not `router.push()`
+- Form validation: zod schemas go in `lib/validations/` and are shared between client and server
+- Auth session: always use `await getServerSession(authOptions)` — not `useSession()` in server components
+- Toast notifications: use `sonner` toast — already configured in providers
+- Prisma: run `npx prisma generate` after any schema change before building
+- CSS: this project uses `cn()` utility from `lib/utils.ts` for conditional Tailwind classes
+
+---
+Iteration: 2026-02-05T10:15:00
+Story: US-001 — Set up NextAuth.js with credentials provider
+Status: PASS
+Changes: app/api/auth/[...nextauth]/route.ts, types/next-auth.d.ts, .env.example
+Learnings: NextAuth v5 uses `auth()` export pattern, not `getServerSession()`. Updated codebase patterns.
+---
+
+---
+Iteration: 2026-02-05T10:32:00
+Story: US-002 — Create user database schema and seed
+Status: PASS
+Changes: prisma/schema.prisma, prisma/migrations/*, prisma/seed.ts, package.json
+Learnings: Prisma seed script must be registered in package.json under "prisma.seed". Used bcryptjs for password hashing — added to dependencies.
+---
+
+---
+Iteration: 2026-02-05T10:48:00
+Story: US-003 — Build sign-in page with form validation
+Status: PASS
+Changes: app/(auth)/sign-in/page.tsx, lib/validations/auth.ts, components/ui/input.tsx
+Learnings: The project already has shadcn/ui components in components/ui/. Use those instead of building custom inputs. Zod schema for auth validation placed in lib/validations/auth.ts for reuse.
+---
